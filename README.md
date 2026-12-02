@@ -2,158 +2,217 @@
 
 ### Making biomedical research more resource-efficient through mathematical decision science
 
-**Adaptive information acquisition · Experimental design · Uncertainty reduction · Resource optimization**
+**Research prototype | v0.2 README refresh | Synthetic benchmark**
 
-> **The central question:** Given what we already know, which additional measurement is worth obtaining, and when do we have enough evidence to stop?
+<p align="left">
+  <img alt="Research status" src="https://img.shields.io/badge/status-research%20prototype-0f766e">
+  <img alt="Data type" src="https://img.shields.io/badge/data-synthetic-2563eb">
+  <img alt="Focus" src="https://img.shields.io/badge/focus-sequential%20information%20acquisition-7c3aed">
+</p>
 
-Biomedical research depends on acquiring evidence: running experimental assays, processing pathology images, measuring biomarkers, and characterizing biological systems. Each additional observation can improve scientific understanding, but it also consumes time, computational capacity, laboratory resources, or research funding. More information is not always more valuable information.
+> **Core idea:** This project is not primarily about building another predictive model. It is about deciding **what evidence is worth acquiring next** and **when additional evidence is no longer worth its cost**.
 
-CEEDesigns-Pathology investigates how mathematical optimization can help scientists make these decisions systematically. It extends the *decision-making principles* of cost-efficient experimental design from drug discovery to multi-slide breast cancer digital pathology, where different tissue samples from the same patient can provide different predictive evidence.
+Biomedical research depends on evidence acquisition: running assays, processing slides, measuring biomarkers, and analyzing images. These actions consume time, compute, laboratory capacity, and funding. Yet many workflows still use fixed acquisition rules even when the value of additional evidence depends strongly on what is already known.
 
-Rather than developing another image classifier, this project explores an **intelligent decision layer for existing predictive workflows**: determine what to analyze next, anticipate the value of additional evidence, and decide when further acquisition is no longer justified by its expected benefit.
+CEEDesigns-Pathology studies this problem as a **sequential decision problem under uncertainty**. Using multi-slide breast cancer digital pathology as a concrete benchmark, it evaluates whether evidence acquisition can be made more deliberate, transparent, and resource-aware.
 
-The long-term objective is to help biomedical researchers use finite resources more effectively while explicitly evaluating the reliability of the resulting scientific decisions.
+---
 
-**Research status:** Executed synthetic research prototype (v0.1.1 benchmark). Real-world validation, measured cost savings, and native Julia integration testing remain future work. This is not a clinical decision system.
+## Why this repository matters
 
-## Why this matters
+![Why this research matters](assets/value_proposition.svg)
 
-Scientific teams face two competing risks: acquiring too little information and making unreliable decisions, or acquiring more information than is needed and spending resources that could support other experiments, samples, or research programs.
+### The practical value
 
-For example, in digital pathology, a patient may have several whole-slide images. Processing every image can capture additional biological variation, but incurs additional computational work. Analyzing only one image is less resource-intensive but may miss relevant tissue heterogeneity. A uniform two-slide protocol provides a compromise, yet does not explicitly respond to the evidence already obtained for an individual case.
+This repository explores a mathematical framework that can help researchers:
 
-This problem extends beyond pathology. In pharmaceutical research, the analogous decision is whether another assay will meaningfully improve knowledge about a compound. In biomarker research, it is whether an additional molecular measurement will improve a prediction enough to justify the resources consumed.
+- **allocate measurement effort more intelligently**, rather than treating every case the same;
+- **quantify the trade-off between predictive reliability and resource use**;
+- **separate the value of the acquisition policy from the value of the prediction model**;
+- **identify when a simple baseline is already sufficient** and when more elaborate planning may be justified;
+- **make acquisition decisions explicit and reproducible**, rather than relying only on intuition or rigid rules.
 
-**The opportunity is to move from fixed acquisition protocols toward evidence-adaptive research workflows.** If validated, such workflows could help research teams prioritize informative measurements, reduce avoidable analysis, make resource trade-offs transparent, and redirect capacity toward cases requiring further investigation. They could also reveal when collecting all available evidence is warranted or when a simpler strategy is sufficient.
+These are potential scientific and operational benefits. The current repository provides a **reproducible synthetic proof of concept**, not evidence of clinical deployment or superiority in real-world practice.
 
-## What the framework brings
+> **Research status:** The Python proof of concept has been executed on synthetic data. Native CEEDesigns.jl integration is included only as an unexecuted scaffold. The benchmark demonstrates adaptive acquisition and quantifies trade-offs; it does **not** establish clinical validity, superiority over simple baselines, or external adoption.
 
-| Research challenge | Decision-science contribution | Potential practical value |
+---
+
+## 1. The scientific problem
+
+Multi-slide pathology presents a fundamental information-acquisition challenge. Different slides from the same patient may provide different predictive evidence because of tissue heterogeneity and sampling variability. Processing every available slide may improve reliability, but it also increases computational and analytic burden. Processing too few slides may leave useful information unexamined.
+
+[Koyun et al. (2026)](https://doi.org/10.3390/cancers18162540) showed that slide selection can materially affect prediction uncertainty in digital pathology. This repository addresses the complementary decision problem:
+
+> Given the evidence already collected, **should we acquire more information, which observation should we acquire next, and when should we stop?**
+
+That same mathematical question appears across many biomedical settings whenever observations are costly, partially observed, statistically dependent, and decision-relevant.
+
+---
+
+## 2. What this methodology adds beyond standard prediction workflows
+
+| Approach | What it does | Main limitation |
 |---|---|---|
-| Limited computational or experimental resources | Explicit acquisition costs in the optimization objective | Prioritize work within a finite budget |
-| Heterogeneous information needs | Case-specific acquisition and stopping policies | Direct more analysis toward uncertain cases |
-| Redundant or complementary measurements | Conditional valuation of future observations | Avoid unnecessary repetition and identify informative combinations |
-| Uncertain benefit of additional analysis | Compare expected prediction risk before and after acquisition | Make evidence requirements explicit |
-| Opaque resource–performance trade-offs | Benchmark alternative policies against common endpoints | Support transparent, reproducible research planning |
+| Exhaustive acquisition | Analyze everything | Does not optimize marginal value of additional evidence |
+| Fixed-size acquisition | Apply the same budget to every case | Ignores case-specific uncertainty |
+| Preview-ranked acquisition | Use inexpensive metadata to rank observations | Quality is not the same as conditional information value |
+| Confidence-based stopping | Stop when current confidence is high | Does not directly estimate the value of future observations |
+| Greedy acquisition | Optimize immediate expected risk reduction | May miss complementary multi-step information |
+| **Multi-step cost-aware planning** | Evaluate future trajectories, costs, and stopping decisions jointly | Requires a reliable conditional transition model |
 
-A conventional prediction model estimates an outcome from information already available. The proposed decision layer addresses the complementary question of **which information should become available in the first place**. It is designed as a research methodology that can be evaluated alongside existing models rather than requiring their replacement. Integration with real pathology models is not yet implemented.
+The distinctive contribution is that evidence acquisition becomes a **mathematical decision layer** placed on top of a predictive workflow. The prediction model estimates what the current evidence implies. The acquisition policy decides whether obtaining more evidence is worthwhile.
 
-### Why consider multi-step planning?
+---
 
-| Approach | How it allocates resources | What it does not explicitly optimize |
-|---|---|---|
-| Analyze everything | Process every available observation | Whether the marginal information is worth its cost |
-| Fixed-size or quality-ranked selection | Use a predefined budget or ranking | How new evidence changes the value of remaining measurements |
-| Confidence-based stopping | Continue until a confidence threshold is reached | The expected value and cost of alternative future actions |
-| Greedy selection | Select the largest immediate expected benefit | Benefits that emerge only through combinations of measurements |
-| Multi-step cost-aware planning | Evaluate sequences of acquisitions and stopping decisions | Depends on a reliable transition model and incurs planning overhead |
+## 3. Visual overview of the workflow
 
-Multi-step planning is especially relevant when two measurements are jointly informative even though either one alone contributes little. A greedy strategy may stop prematurely in such a setting. The [methodological perspective](docs/METHODOLOGICAL_PERSPECTIVE.md) provides an analytical example in which a two-step policy achieves a total risk-plus-cost objective of 0.08, compared with 0.25 for immediate stopping. This is a mathematical illustration of the potential value of lookahead, not an empirical pathology result.
+![Sequential decision workflow](assets/workflow.svg)
 
-More complex planning is not always beneficial. One purpose of this research is to identify when its added complexity is justified and when a simple baseline is the better operational choice.
+The framework uses historical data to model how observations relate to the target outcome. For a new case, it repeatedly compares two actions:
 
-## Digital pathology: a concrete biomedical use case
+1. **stop now** and accept the current uncertainty, or
+2. **acquire another observation** and pay its resource cost.
 
-Published research on multi-slide breast cancer pathology documents that selecting different tissue slides from the same patient can change molecular predictions. Aggregating multiple slides improved performance in the studied cohorts ([Koyun et al., 2026](https://doi.org/10.3390/cancers18162540)). This motivates a natural follow-up question: **can a patient-specific analysis strategy identify how much additional evidence is worth acquiring?**
+This continues until the expected benefit of further acquisition is no longer justified.
 
-The prototype investigates this question using a synthetic HER2-like binary prediction task. Each patient has multiple simulated slide observations, with variation in quality, correlated signals and discordant sampling. The policy uses historical patterns to decide whether to acquire another observation or stop.
+---
 
-```mermaid
-flowchart TD
-    A[Available pathology slides] --> B[Analyze initial slide]
-    B --> C[Update prediction and uncertainty]
-    C --> D[Estimate expected value and cost of remaining evidence]
-    D --> E{Is additional acquisition justified?}
-    E -->|Yes| F[Select next slide]
-    F --> C
-    E -->|No or budget exhausted| G[Return prediction, residual uncertainty and resource use]
+## 4. Mathematical framework
+
+Let a state $s$ represent the evidence currently acquired for one case. Let
+
+$$
+p(s) = P(Y=1 \mid s)
+$$
+
+be the posterior probability of a binary target outcome. Under Brier loss, the conditional Bayes risk is
+
+$$
+R(s) = p(s)\bigl(1-p(s)\bigr).
+$$
+
+The acquisition policy minimizes expected terminal risk plus a penalty on acquisition cost:
+
+$$
+\min_{\pi}\; \mathbb{E}_{\pi}\!\left[ R(s_T) + \lambda \sum_{j \in A_T} c_j \right].
+$$
+
+The finite-horizon Bellman recursion compares stopping with every available next acquisition:
+
+$$
+V(s) = \min\Bigl(
+R(s),
+\min_{j \notin A_s}\bigl[
+\lambda c_j + \sum_z P(Z_j=z \mid s)\, V\bigl(s \cup \{j:z\}\bigr)
+\bigr]
+\Bigr).
+$$
+
+If your Markdown renderer still struggles with LaTeX, the same idea in plain language is:
+
+```text
+Value of current state = minimum of
+  (a) stopping now, versus
+  (b) acquiring one more observation and paying its cost,
+      then averaging the future value over possible outcomes.
 ```
 
-In this study, acquisition means processing an existing simulated slide, not collecting tissue or making a clinical testing decision.
+The implemented model estimates posterior probabilities and conditional transitions from a smoothed historical joint distribution, preserves dependence among observations, and solves the small discrete problem exactly by dynamic programming.
 
-## What the computational study demonstrates
+The upstream [CEEDesigns.jl](https://github.com/Merck/CEEDesigns.jl) software uses case-guided similarity weighting and Monte Carlo tree search. The Python implementation here is a related finite-state companion formulation, **not** a port or benchmark of the native Julia package. See [technical details](docs/TECHNICAL_REPORT.md) and [native integration notes](julia/README.md).
 
-The repository contains an executed, reproducible benchmark using separate synthetic development (3,200 patients), tuning (1,200 patients), and primary test (122 patients, 400 slide observations) cohorts. All acquisition policies use a shared probability model so that their resource decisions can be compared without changing the underlying predictor.
+---
 
-### Adaptive allocation is computationally feasible
+## 5. Benchmark design
 
-| Exhaustive analysis | Multi-step adaptive analysis | Synthetic resource difference |
-|---:|---:|---:|
-| 400 slide analyses | 274 slide analyses | **126 fewer analyses (31.5%)** |
+| Population | Synthetic patients | Purpose |
+|---|---:|---|
+| Development | 3,200 | Estimate historical conditional distributions |
+| Tuning | 1,200 | Select acquisition penalties and operating points |
+| Primary test | 122 | Evaluate policies on 400 simulated slide observations |
 
-The stricter exploratory adaptive policy stopped before exhausting the available slides for 83 of 122 synthetic patients (68.0%). It selected between one and five slides depending on accumulated evidence. This demonstrates that the formulation can implement case-specific acquisition rather than impose a uniform evidence budget.
+The simulation includes within-patient correlation, slide-quality heterogeneity, discordant sampling, and noisy scores. Additional stress tests examine weaker signal, stronger dependence, and score distribution shift.
 
-### Resource efficiency must be evaluated together with reliability
+No real patient records, actual whole-slide images, or trained pathology models are used in this repository. The test cohort only mirrors the aggregate sample size of the motivating publication.
 
-| Acquisition strategy | Mean slides per patient ↓ | AUROC ↑ | Brier score ↓ |
-|---|---:|---:|---:|
-| Random one slide | 1.00 | 0.699 | 0.1874 |
-| Preview-ranked one slide | 1.00 | 0.775 | 0.1627 |
-| Random two slides | 2.00 | 0.783 | 0.1656 |
-| Preview-ranked two slides | 2.00 | 0.796 | 0.1621 |
-| All available slides | 3.28 | 0.794 | 0.1625 |
-| Confidence stopping (stricter) | 2.38 | 0.762 | 0.1649 |
-| Greedy planning (stricter) | 1.73 | 0.757 | 0.1635 |
-| Multi-step planning (stricter) | 2.25 | 0.760 | 0.1709 |
+---
+
+## 6. Results: what the benchmark shows
+
+### Key takeaways
+
+- Under the stricter exploratory operating point, multi-step planning processed **274 rather than 400** simulated slide analyses.
+- That corresponds to **126 fewer acquisitions**, or **31.5% fewer processed slides** than exhaustive analysis.
+- The policy stopped before exhaustive acquisition for **83 of 122 patients (68.0%)**.
+- It selected between **one and five** slides depending on the evidence already available.
+- However, in this benchmark, the stricter multi-step planner did **not** outperform the strongest simple baseline on held-out predictive metrics.
+
+### Comparative results
+
+| Policy | Mean slides ↓ | Slides avoided vs all | AUROC ↑ | Brier ↓ | Sensitivity at 0.5 ↑ |
+|---|---:|---:|---:|---:|---:|
+| Random one slide | 1.000 | 69.5% | 0.699 | 0.1874 | 0.342 |
+| Preview-ranked one slide | 1.000 | 69.5% | 0.775 | 0.1627 | 0.500 |
+| Random two slides | 2.000 | 39.0% | 0.783 | 0.1656 | 0.421 |
+| Preview-ranked two slides | 2.000 | 39.0% | **0.796** | **0.1621** | 0.447 |
+| All slides | 3.279 | 0.0% | 0.794 | 0.1625 | 0.500 |
+| Confidence stopping (stricter) | 2.377 | 27.5% | 0.762 | 0.1649 | 0.500 |
+| Greedy acquisition (stricter) | 1.730 | 47.3% | 0.757 | 0.1635 | 0.447 |
+| Multi-step lookahead (stricter) | 2.246 | 31.5% | 0.760 | 0.1709 | 0.395 |
+
+### Why this is still scientifically useful
+
+This repository demonstrates **feasibility**, not dominance. The value of the benchmark is that it makes the acquisition trade-off measurable:
+
+- it shows that adaptive acquisition can be implemented reproducibly;
+- it quantifies where resource savings arise;
+- it reveals when a simpler heuristic is stronger;
+- and it clarifies what must improve for multi-step planning to become more competitive.
+
+That is a meaningful research outcome because it turns a vague methodological claim into a testable, inspectable framework.
 
 ![Held-out synthetic cost-performance trade-off](results/test_tradeoff.png)
 
-**The key finding is a measurable trade-off, not demonstrated superiority.** The adaptive policy used fewer simulated acquisitions than exhaustive processing, but had worse AUROC and Brier score. The preview-ranked two-slide baseline used 244 acquisitions (39% fewer than exhaustive processing) and had better point estimates of both AUROC and Brier score than the multi-step policy in this run. This illustrates why strong baseline comparisons matter: the optimal research strategy may be simpler than anticipated.
+![Tuning cost-performance trade-off](results/tuning_tradeoff.png)
 
-The permissive multi-step operating point selected one slide for every patient and matched preview-ranked single-slide acquisition. The stricter operating point is exploratory and missed its tuning guardrails on the test cohort. Paired bootstrap intervals for stricter lookahead versus all slides were −1.033 slides per patient (95% interval −1.180 to −0.877), −0.034 AUROC (−0.065 to −0.003), and +0.0085 Brier score (−0.0008 to +0.0196). No non-inferiority or clinical safety claim is made.
+See [full metrics](results/metrics.csv), [paired bootstrap intervals](results/paired_bootstrap.csv), and [robustness scenarios](results/stress_tests.png).
 
-One acquisition unit denotes one simulated processed slide, not a measured dollar cost or elapsed processing time. No actual patient data, images or trained clinical models were used. The study establishes a foundation for testing adaptive decision policies and improving their predictive transition models, not proof of realized biomedical or economic benefits.
+---
 
-[Full benchmark results](results/metrics.csv) · [Paired uncertainty estimates](results/paired_bootstrap.csv) · [Tuning analysis](results/tuning_tradeoff.png) · [Robustness analysis](results/stress_tests.png) · [Technical report](docs/TECHNICAL_REPORT.md)
+## 7. Broader scientific relevance
 
-## Broader relevance to biomedical research
+![Generalizable decision problem](assets/applications.svg)
 
-The underlying problem is not specific to slides or a particular machine-learning architecture. It occurs whenever useful information is partially observed, observations have acquisition costs, and decisions can be updated as evidence accumulates.
+| Domain | Decision unit | Costly observations | Example objective |
+|---|---|---|---|
+| Digital pathology | Patient | Slide or region analysis | Improve prediction reliability under compute constraints |
+| Drug discovery | Compound | In vitro and in vivo assays | Reduce uncertainty about developability under testing constraints |
+| Biomarker research | Sample or patient | Molecular measurements | Prioritize informative follow-up measurements |
+| Biomedical imaging research | Imaging case | Additional image analysis or modality | Balance predictive evidence against acquisition or processing cost |
 
-| Application domain | Decision to optimize | Potential downstream value if validated |
-|---|---|---|
-| Pharmaceutical and biotechnology R&D | Which assay to run next for a compound | More focused experimental programs and better use of testing capacity |
-| Digital pathology | Which additional slide to process, and when to stop | More targeted computational analysis and explicit prediction–resource trade-offs |
-| Biomarker and precision-medicine research | Which molecular measurements to prioritize | Better allocation of limited sample material and analytical effort |
-| Biomedical imaging research | Which additional image, region or analysis to acquire | More efficient use of imaging and computational resources |
+Only the synthetic pathology problem is evaluated here. Other domains are **prospective applications of the same mathematical abstraction**, not demonstrated deployments in this repository.
 
-The existing [CEEDesigns.jl](https://github.com/Merck/CEEDesigns.jl) framework has been studied in a pharmaceutical assay-triage pilot. This companion prototype investigates whether related mathematical principles can be adapted to a distinct biomedical setting. It does not validate the full upstream framework or demonstrate use in the other proposed domains.
+For an analytical example of why multi-step planning can, in principle, outperform greedy acquisition, see [METHODOLOGICAL_PERSPECTIVE.md](docs/METHODOLOGICAL_PERSPECTIVE.md). For a structured pathway to real-data evaluation, see the [validation protocol](docs/EXTERNAL_EVALUATION_PROTOCOL.md).
 
-The broader research opportunity is to establish a transferable methodology for evaluating **the value of information before spending resources to obtain it**. A validated approach could support researchers across institutions and disciplines in designing more selective, transparent and resource-aware workflows. The practical benefit must be established independently in each application.
+---
 
-## Mathematical foundation
+## 8. Repository contents
 
-Let $s$ denote the current evidence, $p(s)=P(Y=1\mid s)$ the posterior probability of the target, and $R(s)=p(s)(1-p(s))$ the conditional Bayes risk under Brier loss. A policy $\pi$ chooses which available observation to acquire or when to stop, balancing expected terminal risk with acquisition cost:
-
-$$
-\min_{\pi}\;\mathbb{E}_{\pi}\left[R(s_T)+\lambda\sum_{j\in A_T}c_j\right].
-$$
-
-The finite-horizon Bellman recursion compares stopping against all possible next observations:
-
-$$
-V(s)=\min\left\{R(s),\;\min_{j\notin A_s}\left[\lambda c_j+\sum_z P(Z_j=z\mid s)V(s\cup\{j:z\})\right]\right\}.
-$$
-
-The prototype estimates coherent posterior probabilities and transitions from a smoothed historical joint distribution and uses exact dynamic programming for small discrete state spaces. The benchmark uses unit slide costs and requires at least one observation. The general formulation accommodates heterogeneous costs.
-
-The upstream Julia framework uses similarity-weighted historical cases and Monte Carlo tree search. The executed Python prototype is a related finite-state implementation, **not a port or benchmark of the native Julia package**. See the [technical report](docs/TECHNICAL_REPORT.md), [methodological perspective](docs/METHODOLOGICAL_PERSPECTIVE.md) and [Julia integration notes](julia/README.md).
-
-## Pathway to real-world impact
-
-| Research milestone | Status |
+| Location | Contents |
 |---|---|
-| Formulate a cross-domain resource-aware acquisition problem | Completed in prototype |
-| Implement and execute synthetic experiments with competing policies | Completed |
-| Quantify acquisition, discrimination, probabilistic prediction error and limitations | Completed for synthetic benchmark; detailed calibration assessment remains needed |
-| Improve conditional prediction and benchmark native CEEDesigns.jl | Planned; Julia scaffold not executed |
-| Evaluate frozen pathology-model outputs with independent patient-level data and predefined criteria | Proposed |
-| Measure actual processing costs, planning overhead and reliable operating points | Proposed |
-| Independently reproduce results and evaluate transferability across biomedical settings | Proposed |
+| `src/pathology.py` | Synthetic generator, historical probability model, Bellman solver, and baseline policies |
+| `run_experiment.py` | Reproducible tuning, evaluation, stress testing, and visualization |
+| `tests/` | Seven tests, including information-leakage and acquisition-constraint checks |
+| `data/` | Generated patient/slide tables and data dictionary |
+| `results/` | Metrics, acquisition traces, plots, paired intervals, and run logs |
+| `julia/` | Unexecuted native CEEDesigns.jl integration scaffold |
+| `docs/` | Technical report, methodological perspective, and validation protocol |
+| `assets/` | Value diagrams and workflow visuals used in the README |
 
-The next step is a retrospective real-data study using existing trained pathology models, genuinely available pre-acquisition metadata and independent patient-level evaluation. See the [validation protocol](docs/EXTERNAL_EVALUATION_PROTOCOL.md). No institutional collaboration, external endorsement, or deployment is claimed.
+---
 
-## Reproduce the research
+## 9. Reproduce the study
 
 Tested with Python 3.13.5. From the repository root:
 
@@ -165,22 +224,14 @@ python -m unittest discover -s tests -v
 python run_experiment.py
 ```
 
-The run regenerates the synthetic data, metrics and figures. Seeds and operating points are recorded in `results/configuration.json`. Dependency versions are pinned; small cross-platform numerical differences may occur. The supplied GitHub CI workflow has not been verified remotely.
+The run regenerates synthetic data, metrics, and plots. Seeds and operating points are stored in `results/configuration.json`. Package versions are pinned; small cross-platform numerical differences may occur.
 
-| Location | Contents |
-|---|---|
-| `src/pathology.py` | Synthetic data generator, historical probability model, Bellman solver and acquisition policies |
-| `run_experiment.py` | Tuning, held-out evaluation, stress tests and visualization |
-| `tests/` | Seven computational tests, including leakage and acquisition constraints |
-| `data/` | Synthetic patient/slide data and data dictionary |
-| `results/` | Numerical results, policy traces, figures, intervals and logs |
-| `julia/` | Unexecuted native CEEDesigns.jl integration scaffold |
-| `docs/` | Technical report, methodological perspective and validation protocol |
+---
 
-## References and attribution
+## 10. References, attribution, and research-use statement
 
-- Koyun et al. *Slide Selection Introduces Sampling-Induced Prediction Uncertainty in Digital Pathology AI: Evidence from Multi-Slide Breast Cancer Cohorts*. Cancers (2026). [DOI](https://doi.org/10.3390/cancers18162540).
+- Koyun et al. *Slide Selection Introduces Sampling-Induced Prediction Uncertainty in Digital Pathology AI: Evidence from Multi-Slide Breast Cancer Cohorts*. *Cancers* (2026). [DOI](https://doi.org/10.3390/cancers18162540).
 - Bíma et al. *Cost-Aware Triage in Drug Discovery: A CEEDesigns.jl Case Study at MSD*. ECML PKDD 2026 proceedings. [DOI](https://doi.org/10.1007/978-3-032-37685-5_49).
 - [CEEDesigns.jl upstream software](https://github.com/Merck/CEEDesigns.jl) and [documentation](https://merck.github.io/CEEDesigns.jl/stable/).
 
-This independently scoped companion prototype is inspired by published, team-developed methodology. No official affiliation, external endorsement or adoption is implied. Implementation and documentation were prepared with AI assistance and require scientific review. No upstream source code is copied into the companion implementation. No explicit redistribution license has been assigned; confirm permissions and licensing before redistribution. Research use only; not for diagnosis or treatment.
+This is an independently scoped companion prototype inspired by published, team-developed methodology; no official affiliation, external endorsement, or adoption is implied. The implementation and documentation were prepared with AI assistance and require scientific review. Native Julia integration remains unexecuted. No explicit redistribution license has been assigned to the companion code; confirm permissions and licensing before redistribution. Research use only, not for diagnosis or treatment.

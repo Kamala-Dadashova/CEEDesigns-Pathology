@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <defs>
+    <style>
+      .title{font:700 34px Arial, sans-serif; fill:#111827}
+      .sub{font:500 18px Arial, sans-serif; fill:#475569}
+      .hdr{font:700 20px Arial, sans-serif; fill:#0f172a}
+      .txt{font:400 17px Arial, sans-serif; fill:#334155}
+      .box1{fill:#f8fafc; stroke:#cbd5e1; stroke-width:2}
+      .box2{fill:#ecfeff; stroke:#14b8a6; stroke-width:2}
+      .diamond{fill:#fff7ed; stroke:#fb923c; stroke-width:2}
+      .end{fill:#f0fdf4; stroke:#22c55e; stroke-width:2}
+      .arrow{stroke:#64748b; stroke-width:3; marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="40" y="48" class="title">Sequential decision workflow</text>
+  <text x="40" y="78" class="sub">The framework sits above a prediction model and determines what evidence to acquire next.</text>
+  <rect x="50" y="140" width="220" height="110" rx="18" class="box1"/>
+  <text x="82" y="180" class="hdr">1. Historical data</text>
+  <text x="82" y="210" class="txt">Learn a probability model</text>
+  <text x="82" y="235" class="txt">for how observations relate</text>
+  <text x="82" y="260" class="txt">to the target outcome.</text>
+
+  <rect x="330" y="140" width="220" height="110" rx="18" class="box1"/>
+  <text x="362" y="180" class="hdr">2. Current case</text>
+  <text x="362" y="210" class="txt">Start with available evidence</text>
+  <text x="362" y="235" class="txt">and candidate measurements.</text>
+
+  <rect x="610" y="130" width="250" height="130" rx="18" class="box2"/>
+  <text x="642" y="170" class="hdr">3. Evaluate options</text>
+  <text x="642" y="200" class="txt">Estimate posterior risk,</text>
+  <text x="642" y="225" class="txt">future information value,</text>
+  <text x="642" y="250" class="txt">and acquisition cost.</text>
+
+  <polygon points="970,140 1090,205 970,270 850,205" class="diamond"/>
+  <text x="970" y="198" text-anchor="middle" class="hdr">Acquire more</text>
+  <text x="970" y="223" text-anchor="middle" class="hdr">evidence?</text>
+
+  <rect x="920" y="340" width="160" height="100" rx="18" class="end"/>
+  <text x="953" y="380" class="hdr">4. Stop</text>
+  <text x="953" y="408" class="txt">Return prediction,</text>
+  <text x="953" y="432" class="txt">uncertainty, and cost.</text>
+
+  <rect x="610" y="340" width="250" height="100" rx="18" class="box2"/>
+  <text x="642" y="380" class="hdr">Acquire next observation</text>
+  <text x="642" y="408" class="txt">Update the state and repeat</text>
+  <text x="642" y="432" class="txt">the decision process.</text>
+
+  <line x1="270" y1="195" x2="330" y2="195" class="arrow"/>
+  <line x1="550" y1="195" x2="610" y2="195" class="arrow"/>
+  <line x1="860" y1="205" x2="850" y2="205" class="arrow" style="opacity:0"/>
+  <line x1="860" y1="205" x2="850" y2="205" class="arrow"/>
+  <line x1="970" y1="270" x2="970" y2="340" class="arrow"/>
+  <path d="M850 205 C820 205, 790 205, 760 205" class="arrow"/>
+  <path d="M970 140 C970 90, 735 90, 735 130" class="arrow"/>
+  <text x="775" y="108" class="txt">No</text>
+  <text x="995" y="310" class="txt">Yes</text>
+</svg>

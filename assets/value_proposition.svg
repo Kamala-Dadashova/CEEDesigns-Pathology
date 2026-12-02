@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480">
+  <defs>
+    <style>
+      .title{font:700 34px Arial, sans-serif; fill:#111827}
+      .subtitle{font:500 18px Arial, sans-serif; fill:#374151}
+      .hdr{font:700 22px Arial, sans-serif; fill:#111827}
+      .txt{font:400 18px Arial, sans-serif; fill:#374151}
+      .small{font:400 16px Arial, sans-serif; fill:#4b5563}
+      .metric{font:700 34px Arial, sans-serif; fill:#0f766e}
+      .label{font:600 16px Arial, sans-serif; fill:#0f172a}
+      .box{fill:#f8fafc; stroke:#cbd5e1; stroke-width:2}
+      .box2{fill:#ecfeff; stroke:#14b8a6; stroke-width:2}
+      .box3{fill:#eff6ff; stroke:#60a5fa; stroke-width:2}
+      .box4{fill:#f0fdf4; stroke:#4ade80; stroke-width:2}
+      .arrow{stroke:#64748b; stroke-width:3; marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="40" y="48" class="title">Why this research matters</text>
+  <text x="40" y="78" class="subtitle">A mathematical framework for deciding what evidence is worth acquiring next — and when enough evidence has been obtained.</text>
+
+  <rect x="40" y="120" width="320" height="180" rx="18" class="box"/>
+  <text x="70" y="160" class="hdr">The practical problem</text>
+  <text x="70" y="195" class="txt">Biomedical workflows often use</text>
+  <text x="70" y="220" class="txt">fixed protocols for acquiring</text>
+  <text x="70" y="245" class="txt">evidence, even when the value of</text>
+  <text x="70" y="270" class="txt">additional measurements differs</text>
+  <text x="70" y="295" class="txt">from case to case.</text>
+
+  <rect x="440" y="120" width="320" height="180" rx="18" class="box2"/>
+  <text x="470" y="160" class="hdr">What this framework adds</text>
+  <text x="470" y="195" class="txt">• Quantifies uncertainty</text>
+  <text x="470" y="225" class="txt">• Values future observations</text>
+  <text x="470" y="255" class="txt">• Balances information gain</text>
+  <text x="490" y="280" class="txt">against resource cost</text>
+  <text x="470" y="310" class="txt">• Decides when to stop</text>
+
+  <rect x="840" y="120" width="320" height="180" rx="18" class="box3"/>
+  <text x="870" y="160" class="hdr">Why it is useful</text>
+  <text x="870" y="195" class="txt">• Makes acquisition policies</text>
+  <text x="890" y="220" class="txt">explicit and reproducible</text>
+  <text x="870" y="250" class="txt">• Exposes cost–performance</text>
+  <text x="890" y="275" class="txt">trade-offs</text>
+  <text x="870" y="305" class="txt">• Helps identify when simple</text>
+  <text x="890" y="330" class="txt">baselines are sufficient</text>
+
+  <line x1="360" y1="210" x2="440" y2="210" class="arrow"/>
+  <line x1="760" y1="210" x2="840" y2="210" class="arrow"/>
+
+  <rect x="40" y="340" width="1120" height="95" rx="18" class="box4"/>
+  <text x="70" y="380" class="label">Illustrative synthetic benchmark result:</text>
+  <text x="420" y="380" class="metric">31.5% fewer slide acquisitions</text>
+  <text x="420" y="410" class="small">under the stricter exploratory policy (274 vs 400 simulated slide analyses), showing feasibility of adaptive acquisition — not clinical superiority.</text>
+</svg>

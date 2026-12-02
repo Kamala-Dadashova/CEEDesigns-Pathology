@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <style>
+      .title{font:700 34px Arial, sans-serif; fill:#111827}
+      .sub{font:500 18px Arial, sans-serif; fill:#475569}
+      .hdr{font:700 22px Arial, sans-serif; fill:#0f172a}
+      .txt{font:400 17px Arial, sans-serif; fill:#334155}
+      .pill{font:600 15px Arial, sans-serif; fill:#0f766e}
+      .box1{fill:#ecfeff; stroke:#14b8a6; stroke-width:2}
+      .box2{fill:#eff6ff; stroke:#60a5fa; stroke-width:2}
+      .box3{fill:#fdf4ff; stroke:#d946ef; stroke-width:2}
+      .box4{fill:#fff7ed; stroke:#fb923c; stroke-width:2}
+      .center{fill:#f8fafc; stroke:#94a3b8; stroke-width:3}
+      .arrow{stroke:#94a3b8; stroke-width:3}
+    </style>
+  </defs>
+  <text x="40" y="48" class="title">Generalizable decision problem</text>
+  <text x="40" y="78" class="sub">The same mathematical question appears across biomedical research: what information should be acquired next, and when is further acquisition no longer worth the cost?</text>
+
+  <rect x="445" y="190" width="310" height="120" rx="20" class="center"/>
+  <text x="600" y="230" text-anchor="middle" class="hdr">Core mathematical task</text>
+  <text x="600" y="258" text-anchor="middle" class="txt">Resource-constrained, uncertainty-aware,</text>
+  <text x="600" y="282" text-anchor="middle" class="txt">sequential information acquisition</text>
+
+  <rect x="70" y="120" width="250" height="120" rx="18" class="box1"/>
+  <text x="100" y="160" class="hdr">Digital pathology</text>
+  <text x="100" y="190" class="txt">Which additional slides or</text>
+  <text x="100" y="214" class="txt">regions should be analyzed?</text>
+  <text x="100" y="238" class="pill">Decision unit: patient</text>
+
+  <rect x="880" y="120" width="250" height="120" rx="18" class="box2"/>
+  <text x="910" y="160" class="hdr">Drug discovery</text>
+  <text x="910" y="190" class="txt">Which assays should be run</text>
+  <text x="910" y="214" class="txt">for a candidate compound?</text>
+  <text x="910" y="238" class="pill">Decision unit: compound</text>
+
+  <rect x="70" y="320" width="250" height="120" rx="18" class="box3"/>
+  <text x="100" y="360" class="hdr">Biomarker studies</text>
+  <text x="100" y="390" class="txt">Which molecular measurements</text>
+  <text x="100" y="414" class="txt">should be prioritized next?</text>
+  <text x="100" y="438" class="pill">Decision unit: sample/patient</text>
+
+  <rect x="880" y="320" width="250" height="120" rx="18" class="box4"/>
+  <text x="910" y="360" class="hdr">Imaging research</text>
+  <text x="910" y="390" class="txt">Which additional analysis or</text>
+  <text x="910" y="414" class="txt">modality is worth acquiring?</text>
+  <text x="910" y="438" class="pill">Decision unit: case</text>
+
+  <line x1="320" y1="180" x2="445" y2="220" class="arrow"/>
+  <line x1="880" y1="180" x2="755" y2="220" class="arrow"/>
+  <line x1="320" y1="380" x2="445" y2="280" class="arrow"/>
+  <line x1="880" y1="380" x2="755" y2="280" class="arrow"/>
+</svg>
