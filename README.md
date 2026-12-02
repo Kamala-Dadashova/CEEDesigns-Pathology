@@ -189,4 +189,3 @@ python render_figures.py
 - Bíma et al. *Cost-Aware Triage in Drug Discovery: A CEEDesigns.jl Case Study at MSD*. ECML PKDD 2026 proceedings. [DOI](https://doi.org/10.1007/978-3-032-37685-5_49).
 - [CEEDesigns.jl upstream repository](https://github.com/Merck/CEEDesigns.jl) and [documentation](https://merck.github.io/CEEDesigns.jl/stable/).
 
-This companion research prototype is inspired by published, team-developed methodology. No official institutional affiliation, endorsement or adoption is implied. Implementation and documentation were prepared with AI assistance and require scientific review. No explicit redistribution license has been assigned to the companion code; confirm permissions and licensing before redistribution. Research use only; not for diagnosis or treatment.
