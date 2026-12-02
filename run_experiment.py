@@ -52,17 +52,8 @@ def main():
             a,b=traces[focal],traces[name]; am,bm=metrics(a),metrics(b)
             for k,(lo,hi) in zip(['brier','mean_slides','auc'],paired_ci(a,b)): ci.append(dict(comparison=f'{focal} minus {name}',metric=k,difference=am[k]-bm[k],lower=lo,upper=hi))
     pd.DataFrame(ci).to_csv(ROOT/'results'/'paired_bootstrap.csv',index=False)
-    fig,ax=plt.subplots(figsize=(8.5,5)); v=pd.DataFrame(sweep)
-    for policy,g in v.groupby('policy'):
-        g=g.sort_values('mean_slides'); ax.plot(g.mean_slides,g.brier,'o-',label=policy); p=g[g.parameter==chosen[policy]].iloc[0]; ax.scatter(p.mean_slides,p.brier,s=130,facecolors='none',edgecolors='black')
-    ax.axhline(val_all+TOL,ls='--',color='gray',label='Tuning tolerance'); ax.set(xlabel='Mean slides processed',ylabel='Brier score (lower is better)',title='Synthetic tuning cohort: cost–performance trade-off'); ax.legend(); fig.tight_layout(); fig.savefig(ROOT/'results'/'tuning_tradeoff.png',dpi=180); plt.close(fig)
-    base=table[table.scenario=='base']; fig,ax=plt.subplots(figsize=(8.5,5))
-    for _,r in base.iterrows():
-        ax.scatter(r.mean_slides,r.brier,s=65); ax.annotate(r.policy,(r.mean_slides,r.brier),xytext=(5,5),textcoords='offset points',fontsize=9)
-    ax.margins(.16); ax.set(xlabel='Mean slides processed',ylabel='Brier score (lower is better)',title='Held-out synthetic test: locked policies'); fig.tight_layout(); fig.savefig(ROOT/'results'/'test_tradeoff.png',dpi=180); plt.close(fig)
-    fig,axs=plt.subplots(1,2,figsize=(9,4)); g=table[table.policy.isin(['all','confidence_strict','greedy_strict','lookahead_strict'])]
-    for ax,k,label in zip(axs,['brier','mean_slides'],['Brier score','Mean slides']):
-        g.pivot(index='scenario',columns='policy',values=k).plot.bar(ax=ax); ax.set_ylabel(label); ax.set_xlabel(''); ax.tick_params(axis='x',rotation=30)
-    fig.suptitle('Synthetic robustness checks; no retuning'); fig.tight_layout(); fig.savefig(ROOT/'results'/'stress_tests.png',dpi=180); plt.close(fig)
+    from render_figures import render
+    render(ROOT)
+    base=table[table.scenario=='base']
     print('Chosen:',chosen,'validation all:',val_all); print(base.to_string(index=False)); print(pd.DataFrame(ci).to_string(index=False)); print(table[table.policy.isin(['all','lookahead'])][['scenario','policy','brier','auc','mean_slides']].to_string(index=False))
 if __name__=='__main__': main()
