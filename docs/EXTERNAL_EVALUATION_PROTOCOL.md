@@ -1,23 +1,41 @@
-# Proposed external evaluation with Dr. Abbas Alili
+# Retrospective validation protocol: adaptive information acquisition in digital pathology
 
-**For scientific discussion only — not agreed, approved, or executed by Wake Forest.**
+**Proposed research protocol — not approved or executed.**
 
-Question: Can an adaptive sequential acquisition policy preserve useful patient-level HER2 discrimination and probability accuracy while reducing expensive WSI processing relative to clinically realistic alternatives?
+## Objective and estimand
 
-1. Confirm what is acquired: existing digital WSI analysis, not physical slide creation, staining, or clinical diagnostic testing. Identify available metadata before expensive feature extraction, measured cost per slide, and preview overhead. If meaningful slide identity is unavailable, investigate adaptive stopping with a fixed order first.
-2. Ask for pseudonymous patient and slide IDs, patient-level HER2 reference, cohort/fold, available pre-acquisition metadata, frozen slide predictions or patch embeddings, patch count/compute time, and code to run the existing trained MIL model on an arbitrary subset. No identifying data or unapproved uploads. Obtain institutional, employer and work-authorization clearance as needed.
-3. Preserve patient-wise separation. TCGA-BRCA may not provide enough repeated slides for development; do not reuse the published independent CPTAC test for tuning and then call it external validation. Identify a separate historical multi-slide dataset or use nested patient-wise cross-validation explicitly labeled as internal evaluation. Freeze all acquisition, calibration and threshold rules before an untouched independent cohort.
-4. Baselines: random single slide averaged over fixed seeds, preview-ranked single and two slides, full aggregation, confidence stopping, greedy cost-aware selection, native CEEDesigns.jl planner. No label-conditioned oracle for deployment. For architecture-controlled comparison use the same frozen MIL architecture and subset inference for each policy, or clearly separate a score-only feasibility benchmark.
-5. Primary endpoints: paired patient-level Brier and total measured computational resource; secondary AUROC, sensitivity/specificity at a predeclared cutoff, calibration, failure/abstention, subgroup and domain-shift behavior. Include feature extraction, preview, aggregation and planner latency. Determine clinically justified margins, safety constraints and sample size with domain experts before confirmatory evaluation. Use paired patient bootstrap, and report uncertainty due to training where feasible. No clinical decisions in this retrospective study.
-6. Deliverables: dated approved protocol, versioned code/data access records, reproducible results and limitations, independent run or review by Abbas (who did what, what dataset, what findings), and public dissemination only with approvals. If findings are negative, report them. A letter should describe verified facts and distinguish the mathematical component from the entire drug-discovery endeavor.
+Determine whether patient-specific sequential acquisition can improve the trade-off between patient-level HER2 prediction reliability and computational resource consumption relative to fixed, exhaustive and adaptive baseline policies. This retrospective evaluation concerns processing existing digital slides, not physical specimen acquisition or diagnostic decisions.
 
-## First meeting decisions
+The primary estimands are paired differences in patient-level Brier loss and total measured computational resources between policies. An operating point is acceptable only if prespecified predictive reliability requirements are met; resource savings alone are not sufficient. Define the performance margin, resource target and sample size with pathology and statistical experts before a confirmatory study.
 
-- Is there enough historical multi-slide material for learning the conditional joint model? Can we acquire subset-level frozen inference?
-- Which quality features exist before expensive WSI inference? Which are only available afterward?
-- Which endpoint and cost measure matter to the actual workflow? Who will independently execute the code?
-- Agree on feasibility and governance, not a promised positive result or endorsement.
+## Data and governance
 
-## Minimum initial data request
+Use authorized, pseudonymous patient and slide identifiers, reference HER2 labels, cohort/fold, pre-acquisition metadata, frozen slide predictions or patch embeddings, patch counts, measured processing times and a frozen subset-inference pipeline. Document data provenance, authorization and permitted uses. No identifying data or unapproved uploads. Obtain applicable institutional and regulatory approvals before data transfer or analysis.
 
-A small permitted example of 10–20 multi-slide patients (for schema and pipeline integration only, not performance conclusions) and a description of the development/evaluation populations. Follow with sufficient separate multi-slide development, tuning and evaluation cohorts.
+Separate development, tuning and final evaluation at the patient level. Verify that historical development contains sufficient multi-slide cases to estimate conditional transitions. Do not tune on an independent published evaluation cohort and subsequently call it external validation. If an independent cohort is unavailable, use nested patient-level cross-validation and label it internal evaluation. Freeze acquisition rules, model calibration and thresholds before opening an untouched test set.
+
+## Intervention and comparators
+
+Use the same frozen predictor and eligible slide pool across policies. Compare random single/two-slide acquisition (fixed seeds), preview-ranked one/two slides, full aggregation, confidence stopping, greedy information acquisition and multi-step planning. Include a native CEEDesigns.jl policy when its implementation has been tested. Document its version and differences from the finite-state Python solver. If only slide scores are available, label that benchmark as score-level feasibility; do not claim it reproduces patch-embedding aggregation.
+
+Audit whether each feature is available before acquisition. Do not use latent slide quality, withheld predictions, test labels or post-processing metadata when making decisions. If slide identity is not comparable across patients, first evaluate fixed-order adaptive stopping or use a validated permutation-invariant candidate representation.
+
+## Outcomes and analysis
+
+- Primary: paired Brier loss and measured computational resource consumption (preview, feature extraction, aggregation and planning overhead included).
+- Secondary: AUROC, sensitivity and specificity at prespecified cutoffs, calibration, acquisition count, early stopping, incorrect early stopping, abstention, and distribution-shift behavior.
+- Quantify trade-offs across a prespecified range of costs and uncertainty tolerances; compare policies at matched resource or performance budgets when feasible.
+- Use paired patient bootstrap intervals; account for learning variability where feasible. Prespecify subgroup analyses, missing-data handling and multiplicity treatment. Do not interpret exploratory thresholds as clinical margins or infer non-inferiority from nonsignificant differences.
+- Report failure to meet safety or prediction requirements and negative findings, not only favorable operating points.
+
+## Reproducibility and independent review
+
+Archive the protocol, data dictionary, frozen model versions, code revision, seeds, operating points, logs, patient-level outputs where permitted, aggregated results and limitations. Independent reproduction should record the dataset and version, execution steps, observed findings and discrepancies. Publish only materials permitted for dissemination. The goal is verifiable methodological evaluation, not a predetermined positive result.
+
+## Feasibility checklist
+
+1. Establish historical multi-slide availability and subset-level inference capability.
+2. Identify genuinely inexpensive preview features, their availability and acquisition costs.
+3. Test the pipeline on a permitted 10–20-patient integration sample; do not use this sample for performance conclusions.
+4. Determine the target endpoint, cost model, performance requirements and statistical design.
+5. Run a fully specified benchmark on appropriate separate cohorts; record all outcomes.

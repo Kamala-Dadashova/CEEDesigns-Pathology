@@ -1,6 +1,6 @@
 # Adaptive information acquisition in breast cancer digital pathology
 
-**Technical report | v0.1.0 | December 2, 2026 | Synthetic feasibility only**
+**Technical report | v0.1.1 | December 2, 2026 | Synthetic feasibility only**
 
 ## Abstract
 
@@ -40,11 +40,11 @@ No actual slide embeddings or clinical labels, no MIL implementation, no benchma
 
 ## 7. Next technical work
 
-Obtain frozen model outputs and authorized preview features; verify genuinely multi-slide development cohorts; support variable slide-specific metadata and cost; implement a subset MIL inference callback; benchmark native CEEDesigns.jl against simple baselines; assess calibration and sensitivity with meaningful clinical endpoints; freeze protocol and thresholds before new evaluation. Independently run with Abbas and record both positive and negative results.
+Obtain frozen model outputs and authorized preview features; verify genuinely multi-slide development cohorts; support variable slide-specific metadata and cost; implement a subset MIL inference callback; benchmark native CEEDesigns.jl against simple baselines; assess calibration and sensitivity with meaningful clinical endpoints; freeze protocol and thresholds before new evaluation. Arrange independent reproduction and record both positive and negative results. See the proposed validation protocol and methodological perspective for the generalization rationale.
 
 ## References
 
 1. Koyun OC et al. Cancers 2026;18(16):2540. https://doi.org/10.3390/cancers18162540
 2. Bíma J et al. Cost-Aware Triage in Drug Discovery: A CEEDesigns.jl Case Study at MSD. ECML PKDD 2026 proceedings, pp. 431–435. https://doi.org/10.1007/978-3-032-37685-5_49
 3. CEEDesigns.jl upstream source: https://github.com/Merck/CEEDesigns.jl and documentation https://merck.github.io/CEEDesigns.jl/stable/api.html
-4. Bíma J et al. CEEDesigns.jl: Enabling Cost-Efficient Experimental Design. Supplied unpublished draft; not cited as accepted publication.
+4. Bíma J et al. CEEDesigns.jl: Enabling Cost-Efficient Experimental Design. Unpublished software manuscript; not cited as an accepted publication.
