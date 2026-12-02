@@ -1,0 +1,3 @@
+# Synthetic data dictionary
+
+All CSVs are generated with the code; no patient records or WSI pixels. `patient_id`: synthetic ID unique across cohort; `rank`: 1-based descending cheap preview quality; `n_slides`: available slide count; `label`: synthetic binary target, never passed to policy; `preview_quality`: cheap proxy in [0,1], assumed available pre-acquisition; `slide_score`: synthetic expensive measurement; `score_bin`: 0–3 discrete outcome; `cost_units`: one simulated unit per slide. Development and tuning contain 3200 and 1200 patients; test contains 122 / 400 slides. Full outcomes reside in replay tables but acquisition accesses only selected bins. Real data require a different authorized ingestion and governance process. See protocol.

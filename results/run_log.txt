@@ -1,0 +1,49 @@
+Chosen: {'confidence': 0.25, 'greedy': 0.03, 'lookahead': 0.03} validation all: 0.16524324444687052
+scenario            policy  parameter      auc    brier  log_loss  sensitivity  specificity  mean_slides  early_stop  wrong_early_stop
+    base           random1      0.000 0.699248 0.187390  0.562241     0.342105     0.952381     1.000000    1.000000          0.237705
+    base          preview1      0.000 0.774593 0.162712  0.500278     0.500000     0.916667     1.000000    1.000000          0.213115
+    base            fixed2      0.000 0.783365 0.165579  0.501182     0.421053     0.892857     2.000000    0.803279          0.213115
+    base          preview2      0.000 0.795739 0.162130  0.490715     0.447368     0.904762     2.000000    0.803279          0.196721
+    base               all      0.000 0.793546 0.162472  0.504745     0.500000     0.892857     3.278689    0.000000          0.000000
+    base        confidence      0.250 0.774593 0.162712  0.500278     0.500000     0.916667     1.000000    1.000000          0.213115
+    base            greedy      0.030 0.774593 0.162712  0.500278     0.500000     0.916667     1.000000    1.000000          0.213115
+    base         lookahead      0.030 0.774593 0.162712  0.500278     0.500000     0.916667     1.000000    1.000000          0.213115
+    base confidence_strict      0.120 0.762218 0.164917  0.506605     0.500000     0.892857     2.377049    0.385246          0.049180
+    base     greedy_strict      0.012 0.757049 0.163481  0.515557     0.447368     0.928571     1.729508    0.909836          0.172131
+    base  lookahead_strict      0.008 0.759555 0.170948  0.526840     0.394737     0.904762     2.245902    0.680328          0.122951
+                              comparison      metric  difference     lower     upper
+                     lookahead minus all       brier    0.000239 -0.023758  0.023364
+                     lookahead minus all mean_slides   -2.278689 -2.475410 -2.122746
+                     lookahead minus all         auc   -0.018954 -0.093483  0.059468
+              lookahead minus confidence       brier    0.000000  0.000000  0.000000
+              lookahead minus confidence mean_slides    0.000000  0.000000  0.000000
+              lookahead minus confidence         auc    0.000000  0.000000  0.000000
+                  lookahead minus greedy       brier    0.000000  0.000000  0.000000
+                  lookahead minus greedy mean_slides    0.000000  0.000000  0.000000
+                  lookahead minus greedy         auc    0.000000  0.000000  0.000000
+                lookahead minus preview2       brier    0.000582 -0.018469  0.020585
+                lookahead minus preview2 mean_slides   -1.000000 -1.000000 -1.000000
+                lookahead minus preview2         auc   -0.021147 -0.081498  0.036515
+              lookahead_strict minus all       brier    0.008476 -0.000763  0.019646
+              lookahead_strict minus all mean_slides   -1.032787 -1.180328 -0.877049
+              lookahead_strict minus all         auc   -0.033991 -0.065357 -0.002882
+lookahead_strict minus confidence_strict       brier    0.006031 -0.001577  0.013298
+lookahead_strict minus confidence_strict mean_slides   -0.131148 -0.295287  0.040984
+lookahead_strict minus confidence_strict         auc   -0.002663 -0.034254  0.033714
+    lookahead_strict minus greedy_strict       brier    0.007467 -0.000808  0.016244
+    lookahead_strict minus greedy_strict mean_slides    0.516393  0.368648  0.672131
+    lookahead_strict minus greedy_strict         auc    0.002506 -0.039362  0.049472
+         lookahead_strict minus preview2       brier    0.008818 -0.012119  0.029861
+         lookahead_strict minus preview2 mean_slides    0.245902  0.057377  0.459016
+         lookahead_strict minus preview2         auc   -0.036184 -0.112974  0.028320
+   scenario    policy    brier      auc  mean_slides
+       base       all 0.162472 0.793546     3.278689
+       base lookahead 0.162712 0.774593     1.000000
+  replicate       all 0.164994 0.816573     3.278689
+  replicate lookahead 0.175378 0.770050     1.000000
+weak_signal       all 0.194047 0.745166     3.278689
+weak_signal lookahead 0.201484 0.696392     1.000000
+ correlated       all 0.218655 0.638781     3.278689
+ correlated lookahead 0.181169 0.707728     1.000000
+      shift       all 0.209962 0.673875     3.278689
+      shift lookahead 0.190726 0.658454     1.000000

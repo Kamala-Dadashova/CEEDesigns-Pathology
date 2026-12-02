@@ -1,0 +1,12 @@
+test_counts (test_pathology.TestPolicy.test_counts) ... ok
+test_full_evidence_order_invariance (test_pathology.TestPolicy.test_full_evidence_order_invariance) ... ok
+test_joint_and_transitions (test_pathology.TestPolicy.test_joint_and_transitions) ... ok
+test_label_not_policy_input (test_pathology.TestPolicy.test_label_not_policy_input) ... ok
+test_lookahead_objective (test_pathology.TestPolicy.test_lookahead_objective) ... ok
+test_stop_and_budget (test_pathology.TestPolicy.test_stop_and_budget) ... ok
+test_unrevealed_score_cannot_change_first_action (test_pathology.TestPolicy.test_unrevealed_score_cannot_change_first_action) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.131s
+
+OK
